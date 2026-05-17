@@ -5,7 +5,7 @@ import { getConfig, missingConfig } from "./config.js";
 const config = getConfig();
 const missing = missingConfig(config);
 
-console.log("linkedin-official-mcp doctor");
+console.log("linkedin-posting-mcp doctor");
 console.log(`node: ${process.version}`);
 console.log(`client id: ${config.clientId ? "set" : "missing"}`);
 console.log(`client secret: ${config.clientSecret ? "set" : "missing"}`);

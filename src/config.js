@@ -8,7 +8,7 @@ export function getConfig() {
     redirectUri: process.env.LINKEDIN_REDIRECT_URI || "http://localhost:3000/callback",
     tokenFile:
       process.env.LINKEDIN_MCP_TOKEN_FILE ||
-      join(homedir(), ".linkedin-official-mcp", "token.json"),
+      join(homedir(), ".linkedin-posting-mcp", "token.json"),
   };
 }
 

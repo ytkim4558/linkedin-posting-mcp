@@ -1,11 +1,11 @@
 {
-  "name": "linkedin-official-mcp",
+  "name": "linkedin-posting-mcp",
   "version": "0.1.0",
-  "description": "Local MCP server for LinkedIn official API: OAuth, basic profile, draft posts, and user-approved posting.",
+  "description": "Unofficial local MCP server for LinkedIn posting workflows using documented LinkedIn APIs.",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "linkedin-official-mcp": "./src/server.js"
+    "linkedin-posting-mcp": "./src/server.js"
   },
   "engines": {
     "node": ">=20.0.0"

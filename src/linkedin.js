@@ -88,28 +88,27 @@ export async function publishTextPost({ text, visibility = "PUBLIC" }) {
   });
 }
 
-export function draftPost({ topic, audience, tone = "professional", language = "ko" }) {
+export function draftPost({ topic, audience, tone = "professional", language = "both" }) {
   if (!topic) throw new Error("topic is required");
-  const korean = language.toLowerCase().startsWith("ko");
+  void tone;
+  const normalizedLanguage = language.toLowerCase();
   const target = audience || "support engineering and cloud analytics network";
 
-  if (korean) {
-    return [
-      `최근 ${topic}을 정리하면서, 지원 엔지니어링 업무에서 AI 워크플로가 실제로 도움이 되는 지점을 다시 확인했습니다.`,
-      "",
-      "핵심은 자동화 자체보다 검증 가능한 흐름이었습니다.",
-      "- 공식 문서와 URL이 실제 존재하는지 확인",
-      "- 유사 문서와 과거 티켓을 함께 검색",
-      "- 답변 초안이 고객 상황에 맞는지 검증",
-      "- 케이스 aging, 누락 단계, 에스컬레이션 필요 여부를 주기적으로 점검",
-      "",
-      "이런 규칙을 persona와 MCP 기반 도구로 묶으면, 반복적인 고객지원 판단을 더 일관되게 만들 수 있습니다.",
-      "",
-      "#OpenSearch #AWS #SupportEngineering #AIWorkflow #MCP",
-    ].join("\n");
-  }
+  const ko = [
+    `최근 ${topic}을 정리하면서, 지원 엔지니어링 업무에서 AI 워크플로가 실제로 도움이 되는 지점을 다시 확인했습니다.`,
+    "",
+    "핵심은 자동화 자체보다 검증 가능한 흐름이었습니다.",
+    "- 공식 문서와 URL이 실제 존재하는지 확인",
+    "- 유사 문서와 과거 티켓을 함께 검색",
+    "- 답변 초안이 고객 상황에 맞는지 검증",
+    "- 케이스 aging, 누락 단계, 에스컬레이션 필요 여부를 주기적으로 점검",
+    "",
+    "이런 규칙을 persona와 MCP 기반 도구로 묶으면, 반복적인 고객지원 판단을 더 일관되게 만들 수 있습니다.",
+    "",
+    "#OpenSearch #AWS #SupportEngineering #AIWorkflow #MCP",
+  ].join("\n");
 
-  return [
+  const en = [
     `I recently revisited ${topic} and how AI workflows can support real support engineering work.`,
     "",
     `The useful part was not automation for its own sake, but a verifiable workflow for ${target}:`,
@@ -121,6 +120,19 @@ export function draftPost({ topic, audience, tone = "professional", language = "
     "Turning those rules into personas and MCP-based tools makes repeated support decisions more consistent.",
     "",
     "#OpenSearch #AWS #SupportEngineering #AIWorkflow #MCP",
+  ].join("\n");
+
+  if (normalizedLanguage.startsWith("ko")) return ko;
+  if (normalizedLanguage.startsWith("en")) return en;
+
+  return [
+    "[KO]",
+    ko,
+    "",
+    "---",
+    "",
+    "[EN]",
+    en,
   ].join("\n");
 }
 

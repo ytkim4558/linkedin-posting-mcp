@@ -47,7 +47,7 @@ const tools = [
         topic: { type: "string" },
         audience: { type: "string" },
         tone: { type: "string", default: "professional" },
-        language: { type: "string", enum: ["ko", "en"], default: "ko" },
+        language: { type: "string", enum: ["ko", "en", "both"], default: "both" },
       },
     },
   },
@@ -105,7 +105,7 @@ async function handleRequest(request) {
     sendResult(request.id, {
       protocolVersion: request.params?.protocolVersion || "2024-11-05",
       capabilities: { tools: {} },
-      serverInfo: { name: "linkedin-official-mcp", version: "0.1.0" },
+      serverInfo: { name: "linkedin-posting-mcp", version: "0.1.0" },
     });
     return;
   }
