@@ -12,6 +12,11 @@
   },
   "scripts": {
     "start": "node ./src/server.js",
-    "doctor": "node ./src/doctor.js"
+    "doctor": "node ./src/doctor.js",
+    "auth:url": "node ./src/auth-url.js",
+    "auth:url:signin": "node ./src/auth-url.js --signin-only",
+    "auth:url:read": "node ./src/auth-url.js --read-posts",
+    "auth:exchange": "node ./src/exchange-code.js",
+    "posts:me": "node ./src/get-my-posts.js"
   }
 }

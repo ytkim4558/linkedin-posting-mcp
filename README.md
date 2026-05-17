@@ -14,6 +14,7 @@ documented LinkedIn OAuth/profile/posting endpoints and keeps tokens local.
 | `linkedin_auth_url` | Create a LinkedIn OAuth authorization URL |
 | `linkedin_exchange_code` | Exchange the browser callback `code` for an access token |
 | `linkedin_get_my_profile` | Read the authenticated member's basic OIDC profile |
+| `linkedin_get_my_posts` | Read recent posts from the authenticated member when `r_member_social` is available |
 | `linkedin_draft_post` | Create Korean and English LinkedIn post drafts without publishing |
 | `linkedin_publish_text_post` | Publish a user-approved text post |
 | `linkedin_logout` | Delete the local token file |
@@ -24,6 +25,7 @@ Create an app in the LinkedIn Developer Portal and add these products/scopes:
 
 - Sign In with LinkedIn using OpenID Connect: `openid profile email`
 - Share on LinkedIn: `w_member_social`
+- Optional post-reading test: `r_member_social`
 
 Set an authorized redirect URL such as:
 
@@ -51,8 +53,15 @@ Optional:
 
 ```powershell
 node .\src\doctor.js
+node .\src\auth-url.js --read-posts
+node .\src\exchange-code.js "<callback-code>"
+node .\src\get-my-posts.js 10
 node .\src\server.js
 ```
+
+If LinkedIn rejects `r_member_social`, the app can still draft and publish
+approved posts, but it cannot read previous posts for tone analysis through the
+official API.
 
 ## Security Model
 

@@ -5,6 +5,7 @@ import {
   draftPost,
   exchangeCode,
   getMyProfile,
+  getMyPosts,
   publishTextPost,
 } from "./linkedin.js";
 import { deleteToken } from "./token-store.js";
@@ -18,6 +19,7 @@ const tools = [
       properties: {
         state: { type: "string" },
         scopes: { type: "string", description: "Default: openid profile email w_member_social" },
+        includeReadPosts: { type: "boolean", description: "Add r_member_social to test reading authenticated member posts" },
       },
     },
   },
@@ -36,6 +38,18 @@ const tools = [
     name: "linkedin_get_my_profile",
     description: "Get the authenticated user's basic LinkedIn OIDC profile.",
     inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "linkedin_get_my_posts",
+    description: "Retrieve recent posts for the authenticated member using the official Posts API. Requires r_member_social.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        count: { type: "number", default: 10 },
+        start: { type: "number", default: 0 },
+        viewContext: { type: "string", enum: ["AUTHOR", "READER"], default: "AUTHOR" },
+      },
+    },
   },
   {
     name: "linkedin_draft_post",
@@ -74,6 +88,7 @@ const handlers = {
   linkedin_auth_url: buildAuthUrl,
   linkedin_exchange_code: exchangeCode,
   linkedin_get_my_profile: getMyProfile,
+  linkedin_get_my_posts: getMyPosts,
   linkedin_draft_post: draftPost,
   linkedin_publish_text_post: publishTextPost,
   linkedin_logout: deleteToken,

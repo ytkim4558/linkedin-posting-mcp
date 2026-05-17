@@ -7,14 +7,14 @@ const USERINFO_URL = "https://api.linkedin.com/v2/userinfo";
 const POSTS_URL = "https://api.linkedin.com/rest/posts";
 const API_VERSION = "202506";
 
-export function buildAuthUrl({ state, scopes } = {}) {
+export function buildAuthUrl({ state, scopes, includeReadPosts = false } = {}) {
   const config = getConfig();
   const missing = missingConfig(config);
   if (missing.length) {
     throw new Error(`Missing LinkedIn config: ${missing.join(", ")}`);
   }
 
-  const scope = scopes || "openid profile email w_member_social";
+  const scope = scopes || `openid profile email w_member_social${includeReadPosts ? " r_member_social" : ""}`;
   const url = new URL(AUTH_URL);
   url.searchParams.set("response_type", "code");
   url.searchParams.set("client_id", config.clientId);
@@ -54,6 +54,29 @@ export async function getMyProfile() {
   const token = await requireToken();
   return linkedInRequest(USERINFO_URL, {
     headers: { Authorization: `Bearer ${token.access_token}` },
+  });
+}
+
+export async function getMyPosts({ count = 10, start = 0, viewContext = "AUTHOR" } = {}) {
+  const token = await requireToken();
+  const profile = await getMyProfile();
+  if (!profile.sub) throw new Error("LinkedIn userinfo response did not include sub");
+
+  const url = new URL(POSTS_URL);
+  url.searchParams.set("author", `urn:li:person:${profile.sub}`);
+  url.searchParams.set("q", "author");
+  url.searchParams.set("count", String(Math.min(Math.max(Number(count) || 10, 1), 100)));
+  url.searchParams.set("start", String(Math.max(Number(start) || 0, 0)));
+  url.searchParams.set("sortBy", "LAST_MODIFIED");
+  url.searchParams.set("viewContext", viewContext);
+
+  return linkedInRequest(url.toString(), {
+    headers: {
+      Authorization: `Bearer ${token.access_token}`,
+      "LinkedIn-Version": API_VERSION,
+      "X-Restli-Protocol-Version": "2.0.0",
+      "X-RestLi-Method": "FINDER",
+    },
   });
 }
 
