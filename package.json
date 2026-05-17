@@ -1,0 +1,17 @@
+{
+  "name": "linkedin-official-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server for LinkedIn official API: OAuth, basic profile, draft posts, and user-approved posting.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "linkedin-official-mcp": "./src/server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node ./src/server.js",
+    "doctor": "node ./src/doctor.js"
+  }
+}
